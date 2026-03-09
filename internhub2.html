@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InternHub - Your Gateway to Dream Internships</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --accent-color: #f093fb;
+            --success-color: #4ecdc4;
+            --warning-color: #ffe66d;
+            --error-color: #ff6b6b;
+            --text-dark: #2c3e50;
+            --text-light: #ffffff;
+            --glass-bg: rgba(255, 255, 255, 0.15);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: purple;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Floating particles background */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        /* Enhanced header with glassmorphism */
+        header {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+        }
+
+        .nav-links a:hover {
+            background: var(--glass-bg);
+            transform: translateY(-2px);
+        }
+
+        .auth-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .login-btn, .signup-btn {
+            padding: 0.6rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .login-btn {
+            background: transparent;
+            color: var(--text-light);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .login-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .signup-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .signup-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        /* User profile dropdown */
+        .user-profile {
+            position: relative;
+            display: none;
+        }
+
+        .profile-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.1);
+            border-color: var(--accent-color);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 120%;
+            right: 0;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 1rem;
+            min-width: 200px;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .dropdown-menu.active {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: all;
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 0.5rem 1rem;
+            color: var(--text-light);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Modal styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: var(--glass-bg);
+            backdrop-filter: blur(30px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 400px;
+            width: 90%;
+            color: var(--text-light);
+            transform: scale(0.8) translateY(50px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .modal-title {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .form-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .modal-btn {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-light);
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(90deg);
+        }
+
+        main {
+            margin-top: 80px;
+        }
+
+        /* Enhanced hero section */
+        .hero {
+            text-align: center;
+            padding: 6rem 0;
+            color: var(--text-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: slideUpFade 1s ease 0.5s forwards;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            opacity: 0;
+            animation: slideUpFade 1s ease 0.8s forwards;
+        }
+
+        .hero-cta {
+            opacity: 0;
+            animation: slideUpFade 1s ease 1.1s forwards;
+        }
+
+        .cta-primary {
+            background: linear-gradient(135deg, var(--success-color), var(--primary-color));
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0 0.5rem;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(78, 205, 196, 0.4);
+        }
+
+        @keyframes slideUpFade {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Enhanced search section */
+        .search-section {
+            background: var(--glass-bg);
+            backdrop-filter: blur(30px);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            padding: 2.5rem;
+            margin: 3rem 0;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .search-section::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color), var(--success-color));
+            border-radius: 25px;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 300px;
+            padding: 1rem 1.5rem;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--success-color);
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .search-button {
+            background: linear-gradient(135deg, var(--success-color), var(--primary-color));
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .search-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(78, 205, 196, 0.4);
+        }
+
+        .search-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .search-button:hover::before {
+            left: 100%;
+        }
+
+        .filters {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-select {
+            padding: 0.8rem 1rem;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--success-color);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .filter-select option {
+            background: var(--text-dark);
+            color: var(--text-light);
+        }
+
+        /* Enhanced stats section */
+        .stats-section {
+            background: var(--glass-bg);
+            backdrop-filter: blur(30px);
+            border: 1px solid var(--glass-border);
+            padding: 4rem 0;
+            margin: 4rem 0;
+            border-radius: 25px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            padding: 0 2rem;
+        }
+
+        .stat-item {
+            padding: 2rem 1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px) scale(1.05);
+        }
+
+        .stat-number {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover .stat-number {
+            transform: scale(1.1);
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        /* Enhanced internships section */
+        .internships-section {
+            background: var(--glass-bg);
+            backdrop-filter: blur(30px);
+            border: 1px solid var(--glass-border);
+            margin: 4rem 0;
+            padding: 4rem 0;
+            border-radius: 25px;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+        }
+
+        .internships-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2rem;
+            padding: 0 2rem;
+        }
+
+        .internship-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .internship-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.6s;
+        }
+
+        .internship-card:hover::before {
+            left: 100%;
+        }
+
+        .internship-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+            border-color: var(--success-color);
+        }
+
+        .company-logo {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .internship-card:hover .company-logo {
+            transform: rotate(360deg) scale(1.1);
+        }
+
+        .internship-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+
+        .company-name {
+            color: var(--success-color);
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .internship-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-tag {
+            background: rgba(78, 205, 196, 0.2);
+            color: var(--success-color);
+            padding: 0.4rem 1rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 1px solid rgba(78, 205, 196, 0.3);
+        }
+
+        .description {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .apply-button {
+            background: linear-gradient(135deg, var(--success-color), var(--primary-color));
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .apply-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(78, 205, 196, 0.4);
+        }
+
+        /* Notification system */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            color: var(--text-light);
+            padding: 1rem 1.5rem;
+            border-radius: 15px;
+            z-index: 3000;
+            transform: translateX(400px);
+            transition: all 0.3s ease;
+            max-width: 300px;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            border-left: 4px solid var(--success-color);
+        }
+
+        .notification.error {
+            border-left: 4px solid var(--error-color);
+        }
+
+        /* Theme toggle */
+        .theme-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1) rotate(180deg);
+        }
+
+        footer {
+            background: var(--glass-bg);
+            backdrop-filter: blur(30px);
+            border-top: 1px solid var(--glass-border);
+            color: var(--text-light);
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 4rem;
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .search-form {
+                flex-direction: column;
+            }
+            
+            .search-input {
+                min-width: 100%;
+            }
+            
+            .internships-grid {
+                grid-template-columns: 1fr;
+                padding: 0 1rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+        }
+
+        /* Loading animations */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--text-light);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <nav>
+                <div class="logo" onclick="refreshColors()">InternHub</div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#internships">Internships</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#dashboard">Dashboard</a></li>
+                </ul>
+                <div class="auth-section">
+                    <div id="authButtons">
+                        <a href="#" class="login-btn" onclick="openModal('loginModal')">Login</a>
+                        <a href="#" class="signup-btn" onclick="openModal('signupModal')">Sign Up</a>
+                    </div>
+                    <div class="user-profile" id="userProfile">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23667eea'/%3E%3Ctext x='20' y='25' text-anchor='middle' fill='white' font-size='16' font-weight='bold'%3EU%3C/text%3E%3C/svg%3E" alt="User" class="profile-img" onclick="toggleDropdown()">
+                        <div class="dropdown-menu" id="dropdownMenu">
+                            <a href="#" class="dropdown-item">Profile</a>
+                            <a href="#" class="dropdown-item">My Applications</a>
+                            <a href="#" class="dropdown-item">Settings</a>
+                            <a href="#" class="dropdown-item" onclick="logout()">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal">
+            <button class="close-btn" onclick="closeModal('loginModal')">&times;</button>
+            <div class="modal-header">
+                <h2 class="modal-title">Welcome Back!</h2>
+                <p>Sign in to your account</p>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="modal-btn btn-primary">
+                    <span class="btn-text">Sign In</span>
+                    <div class="loading" style="display: none;"></div>
+                </button>
+                <p style="text-align: center;">
+                    Don't have an account? 
+                    <a href="#" onclick="switchModal('loginModal', 'signupModal')" style="color: var(--success-color);">Sign up</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal-overlay" id="signupModal">
+        <div class="modal">
+            <button class="close-btn" onclick="closeModal('signupModal')">&times;</button>
+            <div class="modal-header">
+                <h2 class="modal-title">Join InternHub</h2>
+                <p>Create your account to get started</p>
+            </div>
+            <form id="signupForm">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-input" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" placeholder="Create a password" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">University/College</label>
+                    <input type="text" class="form-input" placeholder="Enter your institution" required>
+                </div>
+                <button type="submit" class="modal-btn btn-primary">
+                    <span class="btn-text">Create Account</span>
+                    <div class="loading" style="display: none;"></div>
+                </button>
+                <p style="text-align: center;">
+                    Already have an account? 
+                    <a href="#" onclick="switchModal('signupModal', 'loginModal')" style="color: var(--success-color);">Sign in</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Discover Your Dream Internship</h1>
+                    <p>Connect with leading companies and kickstart your career with premium internship opportunities</p>
+                    <div class="hero-cta">
+                        <a href="#internships" class="cta-primary">Explore Internships</a>
+                        <a href="#" class="cta-primary" onclick="openModal('signupModal')">Join Now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="container">
+            <!-- Enhanced Search Section -->
+            <section class="search-section">
+                <form class="search-form" id="searchForm">
+                    <input type="text" class="search-input" placeholder="Search by role, company, or skills..." id="searchInput">
+                    <button type="submit" class="search-button">
+                        <span>Search</span>
+                    </button>
+                </form>
+                <div class="filters">
+                    <select class="filter-select" id="fieldFilter">
+                        <option value="">All Fields</option>
+                        <option value="technology">Technology</option>
+                        <option value="marketing">Marketing</option>
+                        <option value="finance">Finance</option>
+                        <option value="design">Design</option>
+                        <option value="engineering">Engineering</option>
+                        <option value="data-science">Data Science</option>
+                        <option value="product">Product Management</option>
+                    </select>
+                    <select class="filter-select" id="locationFilter">
+                        <option value="">All Locations</option>
+                        <option value="remote">Remote</option>
+                        <option value="mumbai">Mumbai</option>
+                        <option value="bangalore">Bangalore</option>
+                        <option value="delhi">Delhi</option>
+                        <option value="hyderabad">Hyderabad</option>
+                        <option value="pune">Pune</option>
+                        <option value="chennai">Chennai</option>
+                    </select>
+                    <select class="filter-select" id="durationFilter">
+                        <option value="">Duration</option>
+                        <option value="1-3">1-3 months</option>
+                        <option value="3-6">3-6 months</option>
+                        <option value="6+">6+ months</option>
+                    </select>
+                    <select class="filter-select" id="typeFilter">
+                        <option value="">All Types</option>
+                        <option value="paid">Paid</option>
+                        <option value="unpaid">Unpaid</option>
+                        <option value="stipend">With Stipend</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Enhanced Statistics Section -->
+            <section class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-item" onclick="animateStats()">
+                        <div class="stat-number" id="totalInternships">1.2K+</div>
+                        <div class="stat-label">Active Internships</div>
+                    </div>
+                    <div class="stat-item" onclick="animateStats()">
+                        <div class="stat-number" id="totalCompanies">300+</div>
+                        <div class="stat-label">Partner Companies</div>
+                    </div>
+                    <div class="stat-item" onclick="animateStats()">
+                        <div class="stat-number" id="totalStudents">25K+</div>
+                        <div class="stat-label">Students Placed</div>
+                    </div>
+                    <div class="stat-item" onclick="animateStats()">
+                        <div class="stat-number" id="successRate">98%</div>
+                        <div class="stat-label">Success Rate</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Enhanced Internships Section -->
+            <section class="internships-section" id="internships">
+                <h2 class="section-title">Featured Internships</h2>
+                <div class="internships-grid" id="internshipsGrid">
+                    <!-- Dynamic content will be generated here -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Theme Toggle Button -->
+    <div class="theme-toggle" onclick="toggleTheme()">
+        🎨
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notification" class="notification"></div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 InternHub. All rights reserved. Empowering the next generation of professionals.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Enhanced internship data with more variety
+        const internshipsData = [
+            {
+                id: 1,
+                title: "Full Stack Developer Intern",
+                company: "TechVision",
+                field: "technology",
+                location: "Remote",
+                duration: "6+",
+                type: "paid",
+                stipend: "₹25,000/month",
+                description: "Work on cutting-edge web applications using MERN stack. Collaborate with senior developers on real-world projects and gain hands-on experience with modern development practices.",
+                logo: "TV",
+                skills: ["React", "Node.js", "MongoDB"],
+                applied: false
+            },
+            {
+                id: 2,
+                title: "Digital Marketing Specialist",
+                company: "BrandBoost",
+                field: "marketing",
+                location: "Mumbai",
+                duration: "3-6",
+                type: "stipend",
+                stipend: "₹15,000/month",
+                description: "Drive digital marketing campaigns across multiple channels. Learn SEO, SEM, social media marketing, and analytics to boost brand visibility and engagement.",
+                logo: "BB",
+                skills: ["SEO", "Google Ads", "Analytics"],
+                applied: false
+            },
+            {
+                id: 3,
+                title: "Data Science Research Intern",
+                company: "DataMinds",
+                field: "data-science",
+                location: "Bangalore",
+                duration: "6+",
+                type: "paid",
+                stipend: "₹30,000/month",
+                description: "Work on machine learning projects and data analysis. Use Python, R, and advanced statistical methods to derive insights from complex datasets.",
+                logo: "DM",
+                skills: ["Python", "Machine Learning", "SQL"],
+                applied: false
+            },
+            {
+                id: 4,
+                title: "UX/UI Design Intern",
+                company: "DesignCraft",
+                field: "design",
+                location: "Remote",
+                duration: "3-6",
+                type: "paid",
+                stipend: "₹20,000/month",
+                description: "Create stunning user interfaces and experiences. Work with design thinking methodologies, Figma, and collaborate with product teams on user-centered design.",
+                logo: "DC",
+                skills: ["Figma", "Prototyping", "User Research"],
+                applied: false
+            },
+            {
+                id: 5,
+                title: "Financial Analyst Intern",
+                company: "WealthTech",
+                field: "finance",
+                location: "Delhi",
+                duration: "3-6",
+                type: "stipend",
+                stipend: "₹18,000/month",
+                description: "Analyze financial markets, prepare investment reports, and assist with portfolio management. Learn valuation techniques and financial modeling.",
+                logo: "WT",
+                skills: ["Excel", "Financial Modeling", "Valuation"],
+                applied: false
+            },
+            {
+                id: 6,
+                title: "Software Engineering Intern",
+                company: "InnovateCode",
+                field: "engineering",
+                location: "Hyderabad",
+                duration: "6+",
+                type: "paid",
+                stipend: "₹28,000/month",
+                description: "Develop scalable software solutions using Java, Spring Boot, and microservices architecture. Participate in agile development and code reviews.",
+                logo: "IC",
+                skills: ["Java", "Spring Boot", "Microservices"],
+                applied: false
+            },
+            {
+                id: 7,
+                title: "Product Management Intern",
+                company: "ProductPro",
+                field: "product",
+                location: "Pune",
+                duration: "3-6",
+                type: "paid",
+                stipend: "₹22,000/month",
+                description: "Learn product strategy, user research, and roadmap planning. Work closely with engineering and design teams to deliver user-centric products.",
+                logo: "PP",
+                skills: ["Product Strategy", "Analytics", "User Research"],
+                applied: false
+            },
+            {
+                id: 8,
+                title: "AI/ML Research Intern",
+                company: "AILabs",
+                field: "technology",
+                location: "Remote",
+                duration: "6+",
+                type: "paid",
+                stipend: "₹35,000/month",
+                description: "Research and develop AI models for computer vision and NLP. Work with TensorFlow, PyTorch, and contribute to open-source projects.",
+                logo: "AL",
+                skills: ["TensorFlow", "PyTorch", "Computer Vision"],
+                applied: false
+            }
+        ];
+
+        // Global variables
+        let filteredInternships = [...internshipsData];
+        let isLoggedIn = false;
+        let currentUser = null;
+        let currentTheme = 0;
+
+        // Color themes
+        const themes = [
+            {
+                primary: '#667eea',
+                secondary: '#764ba2',
+                accent: '#f093fb',
+                success: '#4ecdc4'
+            },
+            {
+                primary: '#ff6b6b',
+                secondary: '#ee5a52',
+                accent: '#feca57',
+                success: '#48dbfb'
+            },
+            {
+                primary: '#a55eea',
+                secondary: '#3742fa',
+                accent: '#2ed573',
+                success: '#ffa502'
+            },
+            {
+                primary: '#00d2d3',
+                secondary: '#54a0ff',
+                accent: '#ff9ff3',
+                success: '#7bed9f'
+            }
+        ];
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            renderInternships(filteredInternships);
+            animateStats();
+            setupEventListeners();
+            checkAuthState();
+        });
+
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Search form
+            document.getElementById('searchForm').addEventListener('submit', handleSearch);
+            
+            // Filters
+            document.getElementById('fieldFilter').addEventListener('change', applyFilters);
+            document.getElementById('locationFilter').addEventListener('change', applyFilters);
+            document.getElementById('durationFilter').addEventListener('change', applyFilters);
+            document.getElementById('typeFilter').addEventListener('change', applyFilters);
+            
+            // Real-time search
+            let searchTimeout;
+            document.getElementById('searchInput').addEventListener('input', function() {
+                clearTimeout(searchTimeout);
+                searchTimeout = setTimeout(applyFilters, 300);
+            });
+
+            // Auth forms
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+            document.getElementById('signupForm').addEventListener('submit', handleSignup);
+
+            // Smooth scrolling
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+
+            // Header scroll effect
+            window.addEventListener('scroll', handleScroll);
+
+            // Close modals on outside click
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('modal-overlay')) {
+                    closeModal(e.target.id);
+                }
+            });
+        }
+
+        // Handle search
+        function handleSearch(e) {
+            e.preventDefault();
+            applyFilters();
+            showNotification('Searching internships...', 'success');
+        }
+
+        // Apply filters
+        function applyFilters() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+            const fieldValue = document.getElementById('fieldFilter').value;
+            const locationValue = document.getElementById('locationFilter').value;
+            const durationValue = document.getElementById('durationFilter').value;
+            const typeValue = document.getElementById('typeFilter').value;
+
+            filteredInternships = internshipsData.filter(internship => {
+                const matchesSearch = !searchTerm || 
+                    internship.title.toLowerCase().includes(searchTerm) ||
+                    internship.company.toLowerCase().includes(searchTerm) ||
+                    internship.description.toLowerCase().includes(searchTerm) ||
+                    internship.skills.some(skill => skill.toLowerCase().includes(searchTerm));
+
+                const matchesField = !fieldValue || internship.field === fieldValue;
+                const matchesLocation = !locationValue || internship.location.toLowerCase() === locationValue;
+                const matchesDuration = !durationValue || internship.duration === durationValue;
+                const matchesType = !typeValue || internship.type === typeValue;
+
+                return matchesSearch && matchesField && matchesLocation && matchesDuration && matchesType;
+            });
+
+            renderInternships(filteredInternships);
+        }
+
+        // Render internships
+        function renderInternships(internships) {
+            const grid = document.getElementById('internshipsGrid');
+            
+            if (internships.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 4rem; color: var(--text-light);">
+                        <h3 style="margin-bottom: 1rem;">No internships found</h3>
+                        <p>Try adjusting your search criteria or explore different filters.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = internships.map(internship => `
+                <div class="internship-card" onclick="handleCardClick(${internship.id})">
+                    <div class="company-logo">${internship.logo}</div>
+                    <div class="internship-title">${internship.title}</div>
+                    <div class="company-name">${internship.company}</div>
+                    <div class="internship-details">
+                        <span class="detail-tag">${internship.location}</span>
+                        <span class="detail-tag">${internship.duration} months</span>
+                        <span class="detail-tag">${capitalizeFirst(internship.field)}</span>
+                        <span class="detail-tag">${internship.stipend}</span>
+                    </div>
+                    <div class="description">${internship.description}</div>
+                    <div style="margin-bottom: 1rem;">
+                        <strong style="color: var(--text-light);">Skills: </strong>
+                        ${internship.skills.map(skill => `<span class="detail-tag">${skill}</span>`).join(' ')}
+                    </div>
+                    <button class="apply-button" onclick="event.stopPropagation(); handleApply(${internship.id})" 
+                            ${internship.applied ? 'style="background: var(--success-color);"' : ''}>
+                        ${internship.applied ? '✓ Applied' : 'Apply Now'}
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // Handle card click
+        function handleCardClick(internshipId) {
+            const internship = internshipsData.find(i => i.id === internshipId);
+            showNotification(`Viewing details for ${internship.title} at ${internship.company}`, 'success');
+        }
+
+        // Handle apply
+        function handleApply(internshipId) {
+            if (!isLoggedIn) {
+                openModal('loginModal');
+                showNotification('Please login to apply for internships', 'error');
+                return;
+            }
+
+            const internship = internshipsData.find(i => i.id === internshipId);
+            if (internship && !internship.applied) {
+                internship.applied = true;
+                renderInternships(filteredInternships);
+                showNotification(`Successfully applied for ${internship.title}!`, 'success');
+            }
+        }
+
+        // Auth functions
+        function handleLogin(e) {
+            e.preventDefault();
+            const submitBtn = e.target.querySelector('.btn-primary');
+            const btnText = submitBtn.querySelector('.btn-text');
+            const loading = submitBtn.querySelector('.loading');
+            
+            btnText.style.display = 'none';
+            loading.style.display = 'inline-block';
+            
+            setTimeout(() => {
+                isLoggedIn = true;
+                currentUser = {
+                    name: 'John Doe',
+                    email: 'john@example.com',
+                    avatar: 'JD'
+                };
+                updateAuthUI();
+                closeModal('loginModal');
+                showNotification('Welcome back! You are now logged in.', 'success');
+                
+                btnText.style.display = 'inline';
+                loading.style.display = 'none';
+            }, 1500);
+        }
+
+        function handleSignup(e) {
+            e.preventDefault();
+            const submitBtn = e.target.querySelector('.btn-primary');
+            const btnText = submitBtn.querySelector('.btn-text');
+            const loading = submitBtn.querySelector('.loading');
+            
+            btnText.style.display = 'none';
+            loading.style.display = 'inline-block';
+            
+            setTimeout(() => {
+                isLoggedIn = true;
+                currentUser = {
+                    name: 'New User',
+                    email: 'user@example.com',
+                    avatar: 'NU'
+                };
+                updateAuthUI();
+                closeModal('signupModal');
+                showNotification('Account created successfully! Welcome to InternHub.', 'success');
+                
+                btnText.style.display = 'inline';
+                loading.style.display = 'none';
+            }, 1500);
+        }
+
+        function logout() {
+            isLoggedIn = false;
+            currentUser = null;
+            updateAuthUI();
+            showNotification('You have been logged out successfully.', 'success');
+            
+            // Reset applications
+            internshipsData.forEach(internship => {
+                internship.applied = false;
+            });
+            renderInternships(filteredInternships);
+        }
+
+        function updateAuthUI() {
+            const authButtons = document.getElementById('authButtons');
+            const userProfile = document.getElementById('userProfile');
+            
+            if (isLoggedIn) {
+                authButtons.style.display = 'none';
+                userProfile.style.display = 'block';
+                if (currentUser) {
+                    const profileImg = userProfile.querySelector('.profile-img');
+                    profileImg.src = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23667eea'/%3E%3Ctext x='20' y='25' text-anchor='middle' fill='white' font-size='16' font-weight='bold'%3E${currentUser.avatar}%3C/text%3E%3C/svg%3E`;
+                }
+            } else {
+                authButtons.style.display = 'flex';
+                userProfile.style.display = 'none';
+            }
+        }
+
+        function checkAuthState() {
+            // Check if user was previously logged in (in real app, check localStorage/cookies)
+            updateAuthUI();
+        }
+
+        // Modal functions
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function switchModal(closeId, openId) {
+            closeModal(closeId);
+            setTimeout(() => openModal(openId), 300);
+        }
+
+        // Dropdown functions
+        function toggleDropdown() {
+            const dropdown = document.getElementById('dropdownMenu');
+            dropdown.classList.toggle('active');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            const userProfile = document.getElementById('userProfile');
+            const dropdown = document.getElementById('dropdownMenu');
+            
+            if (!userProfile.contains(e.target)) {
+                dropdown.classList.remove('active');
+            }
+        });
+
+        // Animation functions
+        function animateStats() {
+            const stats = [
+                { element: document.getElementById('totalInternships'), target: 1200, suffix: '+' },
+                { element: document.getElementById('totalCompanies'), target: 300, suffix: '+' },
+                { element: document.getElementById('totalStudents'), target: 25, suffix: 'K+' },
+                { element: document.getElementById('successRate'), target: 98, suffix: '%' }
+            ];
+
+            stats.forEach(stat => {
+                animateNumber(stat.element, stat.target, stat.suffix);
+            });
+        }
+
+        function animateNumber(element, target, suffix) {
+            let current = 0;
+            const increment = target / 100;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(current) + suffix;
+            }, 20);
+        }
+
+        // Theme functions
+        function toggleTheme() {
+            currentTheme = (currentTheme + 1) % themes.length;
+            applyTheme(themes[currentTheme]);
+            showNotification('Theme changed successfully!', 'success');
+        }
+
+        function refreshColors() {
+            currentTheme = Math.floor(Math.random() * themes.length);
+            applyTheme(themes[currentTheme]);
+            showNotification('Colors refreshed!', 'success');
+        }
+
+        function applyTheme(theme) {
+            const root = document.documentElement;
+            root.style.setProperty('--primary-color', theme.primary);
+            root.style.setProperty('--secondary-color', theme.secondary);
+            root.style.setProperty('--accent-color', theme.accent);
+            root.style.setProperty('--success-color', theme.success);
+        }
+
+        // Notification system
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification ${type} show`;
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Scroll effects
+        function handleScroll() {
+            const header = document.getElementById('header');
+            const scrollTop = window.pageYOffset;
+            
+            if (scrollTop > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.1)';
+                header.style.backdropFilter = 'blur(30px)';
+            } else {
+                header.style.background = 'var(--glass-bg)';
+                header.style.backdropFilter = 'blur(20px)';
+            }
+        }
+
+        // Utility functions
+        function capitalizeFirst(str) {
+            return str.charAt(0).toUpperCase() + str.slice(1);
+        }
+
+        // Enhanced interactions
+        document.addEventListener('mousemove', function(e) {
+            const cards = document.querySelectorAll('.internship-card');
+            
+            cards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                if (x >= 0 && x <= rect.width && y >= 0 && y <= rect.height) {
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = (y - centerY) / 20;
+                    const rotateY = (centerX - x) / 20;
+                    
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px) scale(1.02)`;
+                }
+            });
+        });
+
+        document.addEventListener('mouseleave', function() {
+            const cards = document.querySelectorAll('.internship-card');
+            cards.forEach(card => {
+                card.style.transform = '';
+            });
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'k') {
+                e.preventDefault();
+                document.getElementById('searchInput').focus();
+            }
+            
+            if (e.key === 'Escape') {
+                const modals = document.querySelectorAll('.modal-overlay.active');
+                modals.forEach(modal => {
+                    closeModal(modal.id);
+                });
+            }
+        });
+
+        // Auto-refresh internships every 30 seconds (simulate real-time updates)
+        setInterval(() => {
+            if (Math.random() < 0.1) { // 10% chance
+                showNotification('New internships available!', 'success');
+            }
+        }, 30000);
+    </script>
+</body>
+</html>
